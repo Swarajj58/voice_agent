@@ -14,7 +14,7 @@ if not ffmpeg_path or not ffprobe_path:
     raise RuntimeError("FFmpeg or FFprobe is not available in PATH.")
 
 # Verify recorded audio
-audio_file = Path("test_mic.wav")
+audio_file = Path("sounds/test_mic.wav")
 
 if not audio_file.exists():
     raise FileNotFoundError(f"Audio file not found: {audio_file}")
