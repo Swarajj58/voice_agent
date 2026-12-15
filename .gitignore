@@ -1,3 +1,5 @@
 .env
 voice_venv
 sounds
+__pycache__/
+*.pyc
