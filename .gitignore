@@ -3,3 +3,4 @@ voice_venv
 sounds
 __pycache__/
 *.pyc
+voice_to_voice.egg-info/

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-to-voice"
+version = "0.0.1"
+description = "Voice to voice agent for pratice and later stages if good than production build"
+requires-python= ">=3.10" 
+authors = [{name = "Swaraj"}]
+dependencies = [
+    "python-dotenv",
+    "requests",
+]
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include=["configs*","prompts*"]
