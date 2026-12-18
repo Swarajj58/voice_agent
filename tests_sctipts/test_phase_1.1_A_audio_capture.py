@@ -42,7 +42,7 @@ def record_audio(output_dir:str,output_file_name: str)->str:
     """
     OUTPUT_FORMAT = ".wav"  
     FULL_PATH = output_dir / str(output_file_name+OUTPUT_FORMAT)
-    RECORD_DURATION = 5
+    RECORD_DURATION = 20
     SAMPLE_RATE= 16000
     CHANNELS = 1
       
@@ -187,53 +187,9 @@ def is_audio_silent(rms: float, threshold: float = 150) -> bool:
         return False
 
 
-# new_folder = Path(OUTPUT_DIR)
-
-# new_folder.mkdir(exist_ok=True)
-
-# file = OUTPUT_FILE_NAME+OUTPUT_FORMAT
-
-# FULL_PATH = new_folder / file
-
-# FILE_CHECK = Path(FULL_PATH)
-
-# if not FILE_CHECK.exists():
-
-    # try:
-    #     ffmpeg_command = [
-    #                 "ffmpeg",
-    #                 "-f",
-    #                 "dshow",
-    #                 "-i",
-    #                 "audio=Microphone Array (2- Realtek(R) Audio)",
-    #                 "-t",
-    #                 str(RECORD_DURATION),
-    #                 "-ac",
-    #                 str(CHANNELS),
-    #                 "-ar",
-    #                 str(SAMPLE_RATE),
-    #                 str(FULL_PATH)
-
-
-    #             ]
-
-    #     res = subprocess.run(ffmpeg_command,check=True)
-    #     print("Sound Recorded sucessfully")
-    # except subprocess.CalledProcessError as error:
-    #     raise RuntimeError("Unable to record sound") from error
-
-
-#     if FILE_CHECK.stat().st_size <=0:
-#         raise RuntimeError("File size is 0 bytes")
-        
-
-
-# else:
-#     print("File is already present")
-#     print(FILE_CHECK.stat().st_size)
 out_dir = create_output_directory("sounds")
 
-res = record_audio(out_dir, "testing_file_func_5")
+res = record_audio(out_dir, "swaraj_speaks_1")
 print(res)
 
 converted_dir = out_dir / "converted_sounds"
