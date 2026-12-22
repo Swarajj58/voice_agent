@@ -25,46 +25,57 @@ def intialize_ollama():
     pass
 
 def generate_ollama_response(messages: list):
-    """
-
-    Send conversation messages to Ollama and return
-    the assistant's reply and processing time.
-   
-    """
     start_time = time.perf_counter()
+
     payload = {
-        "model": OLLAMA_MODEL,
+        "model": OLLAMA_MODEL,               # e.g. "qwen2.5:1.5b" or "qwen2.5:3b"
         "messages": messages,
-        "stream": False
-
+        "stream": False,
+        "options": {
+            "num_ctx": 2048,                 # Keep context small
+            "num_predict": 150,              # Limit max tokens (important for voice)
+            "temperature": 0.6,
+            "top_p": 0.9,
+            "num_thread": 8,                 # Use more CPU cores
+            "repeat_penalty": 1.1
         }
+    }
+
     response = requests.post(
-
-    OLLAMA_URL,
-    json=payload,
-    timeout=int(OLLAMA_TIMEOUT)
-
-    )   
-
-    response.raise_for_status() 
+        OLLAMA_URL,
+        json=payload,
+        timeout=int(OLLAMA_TIMEOUT)
+    )
+    response.raise_for_status()
     result = response.json()
-    reply = result["message"]["content"]
 
+    reply = result["message"]["content"]
     end_time = time.perf_counter()
 
-    processing_time_ms = (end_time - start_time)
     return {
-    "reply": reply,
-    "processing_time_ms": round(processing_time_ms, 2)
-}
-
+        "reply": reply,
+        "processing_time_ms": round((end_time - start_time) * 1000, 2)
+    }
 
 # messages = [
 #     {"role": "system", "content": load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)}
 # ]
 
+# messages = [
+#     {"role": "user", "content": load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)}
+# ]
+
+
+prompt = load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)
+
+final_prompt=prompt.format(user="Swaraj",question="tell me sometinh intreseting about AI")
+
+
 messages = [
-    {"role": "user", "content": load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)}
+    {
+        "role": "user",
+        "content": final_prompt
+    }
 ]
 
 
