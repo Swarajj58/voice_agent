@@ -2,6 +2,15 @@ import requests
 import json
 from configs.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT
 import time
+
+
+from prompts.prompt_config import load_prompt
+from configs.config import (PROMPT_PROVIDER,
+            PROMPT_NAME,
+            PROMPT_VERSION)
+
+
+
 OLLAMA_ENDPOINT = "/api/chat"
 OLLAMA_URL = OLLAMA_BASE_URL+OLLAMA_ENDPOINT
 
@@ -50,9 +59,14 @@ def generate_ollama_response(messages: list):
 }
 
 
+# messages = [
+#     {"role": "system", "content": load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)}
+# ]
+
 messages = [
-    {"role": "user", "content": "Explain Python in two sentences."}
+    {"role": "user", "content": load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)}
 ]
+
 
 result = generate_ollama_response(messages)
 print(result)
