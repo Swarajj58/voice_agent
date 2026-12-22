@@ -68,7 +68,7 @@ def generate_ollama_response(messages: list):
 
 prompt = load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)
 
-final_prompt=prompt.format(user="Swaraj",question="tell me sometinh intreseting about AI")
+final_prompt=prompt.format(user="Swaraj",question="can you explain java")
 
 
 messages = [
