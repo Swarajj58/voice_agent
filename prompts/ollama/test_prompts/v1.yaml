@@ -34,7 +34,6 @@ prompt: |
        "I'm not sure about that."
      - If the question requires clarification, ask the user.
 
-  User question:
-  {question}
-
-  Generate a clear, accurate, and conversational response.
+  Generate a clear, accurate, and conversational response
+  to the user's latest message, using conversation history
+  when relevant.

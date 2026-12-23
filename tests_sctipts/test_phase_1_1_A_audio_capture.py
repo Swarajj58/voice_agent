@@ -187,21 +187,21 @@ def is_audio_silent(rms: float, threshold: float = 150) -> bool:
         return False
 
 
-out_dir = create_output_directory("sounds")
+# out_dir = create_output_directory("sounds")
 
-res = record_audio(out_dir, "swaraj_speaks_1")
-print(res)
+# res = record_audio(out_dir, "swaraj_speaks_1")
+# print(res)
 
-converted_dir = out_dir / "converted_sounds"
+# converted_dir = out_dir / "converted_sounds"
 
-res2 = convert_audio(res, converted_dir)
-print(res2)
+# res2 = convert_audio(res, converted_dir)
+# print(res2)
 
-validation = validate_audio_file(res2) 
+# validation = validate_audio_file(res2) 
 
-rms = calcualte_rms(res2)
-print(rms)
+# rms = calcualte_rms(res2)
+# print(rms)
 
-slient = is_audio_silent(rms,150)
+# slient = is_audio_silent(rms,150)
 
-print(slient)
+# print(slient)

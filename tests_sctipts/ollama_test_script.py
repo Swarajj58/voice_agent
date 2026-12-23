@@ -66,10 +66,10 @@ def generate_ollama_response(messages: list):
 # ]
 
 
-prompt = load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)
+# prompt = load_prompt(PROMPT_PROVIDER,PROMPT_NAME,PROMPT_VERSION)
 
-# final_prompt=prompt.format(user="Swaraj",question="can you explain java")
-system_prompt = prompt.format(user="Swaraj", question="")
+# # final_prompt=prompt.format(user="Swaraj",question="can you explain java")
+# system_prompt = prompt.format(user="Swaraj", question="")
 
 
 # messages = [
@@ -85,25 +85,25 @@ system_prompt = prompt.format(user="Swaraj", question="")
 
 
 
-from test_conversation import Conversation
+# from test_conversation import Conversation
 
-# Initialize conversation with your loaded system prompt.
-conversation = Conversation(system_prompt)
+# # Initialize conversation with your loaded system prompt.
+# conversation = Conversation(system_prompt)
 
-while True:
-    user_input = input("You: ")
+# while True:
+#     user_input = input("You: ")
 
-    if user_input.lower() == "exit":
-        break
+#     if user_input.lower() == "exit":
+#         break
 
-    conversation.add_user_message(user_input)
+#     conversation.add_user_message(user_input)
 
-    result = generate_ollama_response(
-        conversation.get_history()
-    )
+#     result = generate_ollama_response(
+#         conversation.get_history()
+#     )
 
-    assistant_reply = result["reply"]
+#     assistant_reply = result["reply"]
 
-    conversation.add_assistant_response(assistant_reply)
+#     conversation.add_assistant_response(assistant_reply)
 
-    print("Assistant:", assistant_reply)
+#     print("Assistant:", assistant_reply)

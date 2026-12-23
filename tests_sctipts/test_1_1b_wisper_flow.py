@@ -34,10 +34,10 @@ def transcribe_audio(stt_model,audio_file: Path):
     final_text = " ".join(transcribe_text)
 
     end = time.perf_counter()
-    return {"Test": final_text, "processing_time" : (end-start)}
+    return {"text": final_text, "processing_time" : (end-start)}
 
 
-audio_path = Path(r"C:\Users\swara\Downloads\voice-to-voice\sounds\converted_sounds\swaraj_speaks_1.wav")
+# audio_path = Path(r"C:\Users\swara\Downloads\voice-to-voice\sounds\converted_sounds\swaraj_speaks_1.wav")
 
-transcript = transcribe_audio(stt_model, audio_path)
-print(transcript)
+# transcript = transcribe_audio(stt_model, audio_path)
+# print(transcript)
