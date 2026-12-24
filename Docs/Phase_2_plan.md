@@ -3,14 +3,14 @@ Goal: Continuously receive microphone audio, detect speech, process it through s
 Day 4 — Pipecat Pipeline & Sentence-Level Streaming
 Sub-Phase 2.1A — Understand and set up Pipecat
 Pending
-- [ ] Understand Pipecat's architecture and frame-based processing.
-- [ ] Install Pipecat and its required dependencies.
-- [ ] Understand Pipeline, FrameProcessor, and Transport.
-- [ ] Understand how audio frames move between processors.
-- [ ] Create a minimal Pipecat pipeline.
-- [ ] Configure microphone input transport.
-- [ ] Configure speaker output transport.
-- [ ] Verify continuous audio input and output.
+- [X] Understand Pipecat's architecture and frame-based processing.
+- [X] Install Pipecat and its required dependencies.
+- [X] Understand Pipeline, FrameProcessor, and Transport.
+- [X] Understand how audio frames move between processors.
+- [X] Create a minimal Pipecat pipeline.
+- [X] Configure microphone input transport.
+- [X] Configure speaker output transport.
+- [X] Verify continuous audio input and output.
 Important concept: Pipecat is the orchestration framework. It connects your existing AI components through a streaming pipeline. It does not automatically make every existing component stream-compatible.
 
 Reference: Pipecat pipeline and frame processing.
